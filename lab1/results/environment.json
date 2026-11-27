@@ -1,0 +1,44 @@
+{
+  "date_local": "2026-11-20T18:57:37.476547+03:00",
+  "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "repetitions": 7,
+  "sizes": [
+    [
+      10000,
+      16
+    ],
+    [
+      100000,
+      16
+    ],
+    [
+      1000000,
+      16
+    ],
+    [
+      100000,
+      256
+    ]
+  ],
+  "clock": "std::chrono::steady_clock",
+  "flags": "-std=c++17 -O2 -g -Wall -Wextra -Wpedantic; assertions enabled",
+  "seed_base": 20261120,
+  "sha256": {
+    "avl_after.cpp": "12cf13e85a82a0f48de62ab54f3599d0ea000763950b5af2f24a18502a01b652",
+    "avl_before.cpp": "53f2587d482c904608aeae4f4a7b4dd2cf1c76a59fe29e8d80db00a592793301",
+    "bench.cpp": "66550d2e5df98d5b6a66de5d813485ec7d02f6b200ed2006e90cc362b1e19673",
+    "layout.cpp": "205d5b0b507c73ba2dca97d76a3e7eefea5519fdc7c5ae3631d480c592859b1e",
+    "save_regression.cpp": "ea74de781a510a1127b3d5a87c305e50b4caca4d2dadfdadbda84082856fa0ca",
+    "tests.cpp": "aa150ed6c641f1b235b7de18318eff685ae4d37b1f29e1d0341d96ab356439b5"
+  },
+  "hw.model": "Mac17,3",
+  "hw.memsize": "17179869184",
+  "machdep.cpu.brand_string": "Apple M5",
+  "hw.ncpu": "10",
+  "completed_at": "2026-11-20T18:58:40.439975+03:00",
+  "timing_rows": 392,
+  "memory_rows": 48,
+  "measurement_python": "3.14.0"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "tool": "tests",
+    "version": "before",
+    "returncode": 0,
+    "environment": {}
+  },
+  {
+    "tool": "asan",
+    "version": "before",
+    "returncode": 0,
+    "environment": {
+      "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+    }
+  },
+  {
+    "tool": "leaks",
+    "version": "before",
+    "returncode": 0
+  },
+  {
+    "tool": "tests",
+    "version": "after",
+    "returncode": 0,
+    "environment": {}
+  },
+  {
+    "tool": "asan",
+    "version": "after",
+    "returncode": 0,
+    "environment": {
+      "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+    }
+  },
+  {
+    "tool": "leaks",
+    "version": "after",
+    "returncode": 0
+  }
+]

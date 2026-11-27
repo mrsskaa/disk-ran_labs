@@ -1,0 +1,12 @@
+{
+  "source_hashes_match": true,
+  "timing_rows": 392,
+  "summary_rows": 28,
+  "memory_rows": 48,
+  "all_checksums_match": true,
+  "all_medians_match_raw": true,
+  "quality_exit_codes_zero": true,
+  "native_leaks_zero": true,
+  "profiles_succeeded": true,
+  "cpp_style_checks_passed": true
+}

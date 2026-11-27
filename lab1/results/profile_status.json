@@ -1,0 +1,28 @@
+[
+  {
+    "version": "before",
+    "sample_returncode": 0,
+    "benchmark_returncode": 0,
+    "command": [
+      "/usr/bin/sample",
+      "3391",
+      "5",
+      "1",
+      "-file",
+      "/Users/mariabyrtseva/Documents/Codex/2026-11-20/referenced-chatgpt-conversation-this-is-an/outputs/avl_lab/results/sample_before.txt"
+    ]
+  },
+  {
+    "version": "after",
+    "sample_returncode": 0,
+    "benchmark_returncode": 0,
+    "command": [
+      "/usr/bin/sample",
+      "3410",
+      "5",
+      "1",
+      "-file",
+      "/Users/mariabyrtseva/Documents/Codex/2026-11-20/referenced-chatgpt-conversation-this-is-an/outputs/avl_lab/results/sample_after.txt"
+    ]
+  }
+]

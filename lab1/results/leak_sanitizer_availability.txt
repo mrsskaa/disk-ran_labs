@@ -1,0 +1,3 @@
+ASAN_OPTIONS=detect_leaks=1
+returncode=-6
+==3957==AddressSanitizer: detect_leaks is not supported on this platform.

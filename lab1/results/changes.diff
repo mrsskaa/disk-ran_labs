@@ -1,0 +1,122 @@
+--- avl_before.cpp
++++ avl_after.cpp
+@@ -167,7 +167,32 @@
+     saveNodes(p->right, out);
+ }
+ 
++bool validKey(const std::string& key) {
++    if (key.empty() || key.size() > 256) {
++        return false;
++    }
++    for (char c : key) {
++        if (c < 'a' || c > 'z') {
++            return false;
++        }
++    }
++    return true;
++}
++
++bool validKeys(Node* p) {
++    if (p == nullptr) {
++        return true;
++    }
++    if (!validKey(p->key)) {
++        return false;
++    }
++    return validKeys(p->left) && validKeys(p->right);
++}
++
+ bool save(Node* root, const std::string& path) {
++    if (!validKeys(root)) {
++        return false;
++    }
+     std::ofstream out(path, std::ios::binary);
+ 
+     if (!out) {
+@@ -181,6 +206,27 @@
+     return out.good();
+ }
+ 
++void clearChain(Node* p) {
++    while (p != nullptr) {
++        Node* next = p->right;
++        delete p;
++        p = next;
++    }
++}
++
++Node* buildBalanced(Node*& current, std::size_t count) {
++    if (count == 0) {
++        return nullptr;
++    }
++    Node* left = buildBalanced(current, count / 2);
++    Node* root = current;
++    current = current->right;
++    root->left = left;
++    root->right = buildBalanced(current, count - count / 2 - 1);
++    updateHeight(root);
++    return root;
++}
++
+ bool load(Node*& root, const std::string& path) {
+     std::ifstream in(path, std::ios::binary);
+ 
+@@ -214,6 +260,8 @@
+     }
+ 
+     Node* temp = nullptr;
++    Node* tail = nullptr;
++    std::size_t count = 0;
+     std::string previous;
+ 
+     while (true) {
+@@ -228,32 +276,40 @@
+ 
+         if (!in.read(key.data(), key.size()) ||
+             !in.read(reinterpret_cast<char*>(&value), sizeof(value))) {
+-            clear(temp);
++            clearChain(temp);
+             return false;
+         }
+ 
+         for (char c : key) {
+             if (c < 'a' || c > 'z') {
+-                clear(temp);
++                clearChain(temp);
+                 return false;
+             }
+         }
+ 
+         if (!previous.empty() && key <= previous) {
+-            clear(temp);
++            clearChain(temp);
+             return false;
+         }
+ 
+-        bool ok = false;
+-        temp = insert(temp, key, value, ok);
++        Node* node = new Node{key, value};
++        if (tail == nullptr) {
++            temp = node;
++        } else {
++            tail->right = node;
++        }
++        tail = node;
++        count++;
+         previous = key;
+     }
+ 
+     if (in.bad()) {
+-        clear(temp);
+-        return false;
+-    }
+-
++        clearChain(temp);
++        return false;
++    }
++
++    Node* current = temp;
++    temp = buildBalanced(current, count);
+     clear(root);
+     root = temp;
+ 

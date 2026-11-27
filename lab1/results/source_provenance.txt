@@ -1,0 +1,3 @@
+Source: user message f13d9a97-4cdb-417e-86d3-01f6efbfaf60 in conversation 6af1ab2a-2a74-83ed-8b28-7cbf08f8e561.
+Only transport escaping, HTML spaces and italic markers were normalized.
+Normalized user source equals avl_before.cpp.

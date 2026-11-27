@@ -1,0 +1,25 @@
+{
+  "report_pages": 9,
+  "guide_pages": 2,
+  "contents_page": 2,
+  "body_pages": 7,
+  "all_pages_visually_reviewed": true,
+  "all_42_primary_timing_values_match_csv": true,
+  "title_visually_identical_to_previous_report": true,
+  "cpp_and_measured_results_unchanged": true,
+  "requirements": {
+    "цель и дневник": 3,
+    "описание AVL структура Node и функции": 4,
+    "консоль и проверки": 4,
+    "недостатки и исправления": 5,
+    "все операции до и после и график": 6,
+    "профиль памяти и ASan UBSan leaks": 7,
+    "выводы и воспроизведение": 8,
+    "источники": 9
+  },
+  "contents_page_numbers_verified": true,
+  "instructor": "Сахарин Н. А.",
+  "submission_date": "20.11.2026",
+  "template_checked": "https://github.com/toshunster/MAI-da/tree/master/report_pattern",
+  "each_section_starts_on_new_page": true
+}

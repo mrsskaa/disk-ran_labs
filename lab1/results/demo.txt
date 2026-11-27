@@ -1,0 +1,21 @@
+Ввод:
++ Apple 10
+apple
++ APPLE 20
+- pear
+! Save build/demo.bin
+- apple
+apple
+! Load build/demo.bin
+APPLE
+
+Вывод программы:
+OK
+OK: 10
+Exist
+NoSuchWord
+OK
+OK
+NoSuchWord
+OK
+OK: 10

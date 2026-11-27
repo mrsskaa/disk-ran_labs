@@ -1,0 +1,28 @@
+PASS random_operations=50000 roundtrips=50 truncated_files=16403 malformed_files=4 boundary_keys=1,256 value=UINT64_MAX sorted_reverse=50000 late_failure_nodes=100000
+Process:         tests_after [2918]
+Path:            /Users/USER/Documents/*/tests_after
+Load Address:    0x104df8000
+Identifier:      tests_after
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  leaks [2917]
+Target Type:     live task
+
+Date/Time:       2026-11-20 18:56:53.471 +0300
+Launch Time:     2026-11-20 18:56:50.551 +0300
+OS Version:      macOS 26.5 (25F71)
+Report Version:  7
+Analysis Tool:   /usr/bin/leaks
+
+Physical footprint:         9120K
+Physical footprint (peak):  9120K
+Idle exit:                  untracked
+----
+
+leaks Report Version: 4.0, multi-line stacks
+Process 2918: 190 nodes malloced for 32 KB
+Process 2918: 0 leaks for 0 total leaked bytes.
+
+Process 2918 is not debuggable. Due to security restrictions, leaks can only show or save contents of readonly memory of restricted processes.
+
