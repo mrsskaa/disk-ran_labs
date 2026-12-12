@@ -197,7 +197,7 @@ bool load(Node*& root, const std::string& path) {
     }
 
     if (in.peek() == std::char_traits<char>::eof()) {
-        if (in.bad()) {
+        if (in.bad())
             return false;
         }
 
