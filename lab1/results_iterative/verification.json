@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-28",
+  "versions": {
+    "before": {
+      "call_graph_acyclic": true,
+      "node_has_no_height": true,
+      "native_tests": "PASS",
+      "asan_ubsan": "PASS",
+      "exhaustive_order_pairs": 518400
+    },
+    "after": {
+      "call_graph_acyclic": true,
+      "node_has_no_height": true,
+      "native_tests": "PASS",
+      "asan_ubsan": "PASS",
+      "exhaustive_order_pairs": 518400
+    }
+  },
+  "limited_stack": "PASS 256 KiB, 100000-node left and right chains",
+  "compatibility": "PASS both directions",
+  "source_sha256": {
+    "avl_after.cpp": "71cf1735e00e6c6ba4fc415bc3fa809f31c80cd09892b0f421b019519a9ee863",
+    "avl_before.cpp": "dca33efb000fc0e63d89d4a1cf741840475d13ce6682b0317e2bee2bbaa698da",
+    "bench.cpp": "25b1c119549df66346e9f361ac912cb6a075b3ead2a3a31af3b32724b5a59093",
+    "iterative_checks.cpp": "e980664b969e21c04080f0d735c9ebd8b0194abd03f3858da1b8890048f6278f",
+    "layout.cpp": "205d5b0b507c73ba2dca97d76a3e7eefea5519fdc7c5ae3631d480c592859b1e",
+    "save_regression.cpp": "ea74de781a510a1127b3d5a87c305e50b4caca4d2dadfdadbda84082856fa0ca",
+    "tests.cpp": "0a9c9457024ac92541d3e1f906d8ce2b343182008de8850652216151e22d5d29"
+  }
+}
