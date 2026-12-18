@@ -46,41 +46,20 @@ void add(char c, std::vector<State>& states, int& last) {
     last = current;
 }
 
-int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-
-    std::string pattern;
-    std::string text;
-    std::getline(std::cin, pattern);
-    if (!std::getline(std::cin, text)) {
-        return 0;
-    }
-
-    if (!pattern.empty() && pattern.back() == '\r') {
-        pattern.pop_back();
-    }
-    if (!text.empty() && text.back() == '\r') {
-        text.pop_back();
-    }
-
-    int m = pattern.size();
-    int n = text.size();
-
-    if (m == 0) {
-        for (int i = 0; i <= n; i++) {
-            std::cout << i + 1 << '\n';
-        }
-        return 0;
-    }
-
+std::vector<State> build(const std::string& pattern) {
     std::vector<State> states(1);
     int last = 0;
+    int m = pattern.size();
 
     for (int i = m - 1; i >= 0; i--) {
         add(pattern[i], states, last);
     }
 
+    return states;
+}
+
+std::vector<int> match(const std::string& text, std::vector<State>& states) {
+    int n = text.size();
     std::vector<int> ms(n);
     int state = 0;
     int length = 0;
@@ -102,6 +81,41 @@ int main() {
 
         ms[i] = length;
     }
+
+    return ms;
+}
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    std::string pattern;
+    std::string text;
+    std::getline(std::cin, pattern);
+
+    if (!std::getline(std::cin, text)) {
+        return 0;
+    }
+
+    if (!pattern.empty() && pattern.back() == '\r') {
+        pattern.pop_back();
+    }
+    if (!text.empty() && text.back() == '\r') {
+        text.pop_back();
+    }
+
+    int m = pattern.size();
+    int n = text.size();
+
+    if (m == 0) {
+        for (int i = 0; i <= n; i++) {
+            std::cout << i + 1 << '\n';
+        }
+        return 0;
+    }
+
+    std::vector<State> states = build(pattern);
+    std::vector<int> ms = match(text, states);
 
     for (int i = 0; i < n; i++) {
         if (ms[i] == m) {
