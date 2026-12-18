@@ -40,6 +40,7 @@ vector<int> evenPalindromes(const string &s) {
             r = i + k - 1;
         }
     }
+
     return d;
 }
 
